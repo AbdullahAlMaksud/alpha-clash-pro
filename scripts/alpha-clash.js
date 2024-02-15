@@ -13,7 +13,29 @@
 
 // }
 
-function continueGame(){
+function handleKeyboardKeyUpEvent(event){
+    const playerPressed = event.key;
+    console.log('Player Pressed', playerPressed);
+
+    //
+    // expected to pressed
+    const currentAlphabetElement = document.getElementById('current-alphabet');
+    const currentAlphabet = currentAlphabetElement.innerText;
+    const expectedAlphabet = currentAlphabet.toLocaleLowerCase();
+    console.log(playerPressed, expectedAlphabet);
+
+    //Checked Match or not
+    if(playerPressed === expectedAlphabet){
+        console.log('you get a point');
+        continueGame();
+    }
+    else{
+        console.log('You missed, and lost a life!')
+    }
+}
+document.addEventListener('keyup', handleKeyboardKeyUpEvent)
+
+function continueGame() {
     // step-1: Generate a Randome Alphabet
     const alphabet = getARandomAlphabet();
     console.log('Your Random Alphabet', alphabet)
@@ -28,8 +50,8 @@ function continueGame(){
     setBackgroundColorById(alphabet);
 }
 
-function play(){
-hideElementById('home-screen')
-showElementById('play-graound')
-continueGame()
+function play() {
+    hideElementById('home-screen')
+    showElementById('play-graound')
+    continueGame()
 }
