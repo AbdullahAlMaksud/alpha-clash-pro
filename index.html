@@ -34,7 +34,7 @@
         </div>
       </section>
       <!-- Playground Start -->
-      <section id="play-graound" class="hidden">
+      <section id="play-ground" class="hidden">
         <!-- Playground Container -->
         <div class="flex flex-col items-center gap-20 pt-20">
           <!-- Screen -->
@@ -60,69 +60,71 @@
           <!-- Keyboard Start-->
           <div>
             <div class="flex justify-center gap-1 my-1 w-full">
-              <kbd id="q" class="kbd font-poppins font-bold">q</kbd>
-              <kbd id="w" class="kbd font-poppins font-bold">w</kbd>
-              <kbd id="e" class="kbd font-poppins font-bold">e</kbd>
-              <kbd id="r" class="kbd font-poppins font-bold">r</kbd>
-              <kbd id="t" class="kbd font-poppins font-bold">t</kbd>
-              <kbd id="y" class="kbd font-poppins font-bold">y</kbd>
-              <kbd id="u" class="kbd font-poppins font-bold">u</kbd>
-              <kbd id="i" class="kbd font-poppins font-bold">i</kbd>
-              <kbd id="o" class="kbd font-poppins font-bold">o</kbd>
-              <kbd id="p" class="kbd font-poppins font-bold">p</kbd>
+              <kbd id="q" class="kbd uppercase font-poppins font-bold">q</kbd>
+              <kbd id="w" class="kbd uppercase font-poppins font-bold">w</kbd>
+              <kbd id="e" class="kbd uppercase font-poppins font-bold">e</kbd>
+              <kbd id="r" class="kbd uppercase font-poppins font-bold">r</kbd>
+              <kbd id="t" class="kbd uppercase font-poppins font-bold">t</kbd>
+              <kbd id="y" class="kbd uppercase font-poppins font-bold">y</kbd>
+              <kbd id="u" class="kbd uppercase font-poppins font-bold">u</kbd>
+              <kbd id="i" class="kbd uppercase font-poppins font-bold">i</kbd>
+              <kbd id="o" class="kbd uppercase font-poppins font-bold">o</kbd>
+              <kbd id="p" class="kbd uppercase font-poppins font-bold">p</kbd>
             </div>
             <div class="flex justify-center gap-1 my-1 w-full">
-              <kbd id="a" class="kbd font-poppins font-bold">a</kbd>
-              <kbd id="s" class="kbd font-poppins font-bold">s</kbd>
-              <kbd id="d" class="kbd font-poppins font-bold">d</kbd>
-              <kbd id="f" class="kbd font-poppins font-bold">f</kbd>
-              <kbd id="g" class="kbd font-poppins font-bold">g</kbd>
-              <kbd id="h" class="kbd font-poppins font-bold">h</kbd>
-              <kbd id="j" class="kbd font-poppins font-bold">j</kbd>
-              <kbd id="k" class="kbd font-poppins font-bold">k</kbd>
-              <kbd id="l" class="kbd font-poppins font-bold">l</kbd>
+              <kbd id="a" class="kbd uppercase font-poppins font-bold">a</kbd>
+              <kbd id="s" class="kbd uppercase font-poppins font-bold">s</kbd>
+              <kbd id="d" class="kbd uppercase font-poppins font-bold">d</kbd>
+              <kbd id="f" class="kbd uppercase font-poppins font-bold">f</kbd>
+              <kbd id="g" class="kbd uppercase font-poppins font-bold">g</kbd>
+              <kbd id="h" class="kbd uppercase font-poppins font-bold">h</kbd>
+              <kbd id="j" class="kbd uppercase font-poppins font-bold">j</kbd>
+              <kbd id="k" class="kbd uppercase font-poppins font-bold">k</kbd>
+              <kbd id="l" class="kbd uppercase font-poppins font-bold">l</kbd>
             </div>
             <div class="flex justify-center gap-1 my-1 w-full">
-              <kbd id="z" class="kbd font-poppins font-bold">z</kbd>
-              <kbd id="x" class="kbd font-poppins font-bold">x</kbd>
-              <kbd id="c" class="kbd font-poppins font-bold">c</kbd>
-              <kbd id="v" class="kbd font-poppins font-bold">v</kbd>
-              <kbd id="b" class="kbd font-poppins font-bold">b</kbd>
-              <kbd id="n" class="kbd font-poppins font-bold">n</kbd>
-              <kbd id="m" class="kbd font-poppins font-bold">m</kbd>
-              <kbd id="/" class="kbd font-poppins font-bold">/</kbd>
+              <kbd id="z" class="kbd uppercase font-poppins font-bold">z</kbd>
+              <kbd id="x" class="kbd uppercase font-poppins font-bold">x</kbd>
+              <kbd id="c" class="kbd uppercase font-poppins font-bold">c</kbd>
+              <kbd id="v" class="kbd uppercase font-poppins font-bold">v</kbd>
+              <kbd id="b" class="kbd uppercase font-poppins font-bold">b</kbd>
+              <kbd id="n" class="kbd uppercase font-poppins font-bold">n</kbd>
+              <kbd id="m" class="kbd uppercase font-poppins font-bold">m</kbd>
+              <kbd id="/" class="kbd uppercase font-poppins font-bold">/</kbd>
             </div>
           </div>
           <!-- Keyboard End-->
 
           <!-- Life Score -->
           <div class="flex justify-between w-1/2">
-            <button class="btn rounded-full bg-purple-300 text-white px-4">
+            <button class="btn rounded-full bg-purple-700 text-white px-4">
               Life
               <img src="./images/heart.svg" alt="" />
-              <span>1</span>
+              <span id="current-life">5</span>
             </button>
-            <button class="btn rounded-full bg-purple-300 text-white px-4">
+            <!-- Display Score -->
+            <button class="btn rounded-full bg-purple-700 text-white px-4">
               Score
               <img src="./images/doller.svg" alt="" />
-              <span id="score">1</span>
+              <span id="current-score">0</span>
             </button>
           </div>
         </div>
       </section>
       <!-- Play Ground End -->
       <!-- Final Score Start -->
-      <section
+      <section id="final-score-screen"
         class="score flex justify-center items-center min-h-screen hidden"
       >
         <div
           class="text-white text-center space-y-10 bg-gradient-to-tr to-purple-600 from-blue-600 p-8 rounded-xl"
         >
+        <h4 class="text-4xl">Game Over!</h4>
           <h1 class="text-8xl">
             <span class="font-bold">Score:</span>
-            <span>14</span>
+            <span id="final-score">14</span>
           </h1>
-          <button class="btn">Play Again</button>
+          <button onclick="play()" class="btn">Play Again</button>
           <p>Practice will make you a Pro</p>
         </div>
       </section>
